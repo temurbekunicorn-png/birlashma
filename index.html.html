@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birlashma OS — Скилл-паспорт и Club OS</title>
+<style>
+:root{
+  --dark:#13332A; --forest:#2C5F2D; --tile:#1E4433; --moss:#97BC62;
+  --tint:#F1F5F0; --tile2:#E3EBE2; --txt:#1A1F1C; --mut:#5F6B62;
+  --white:#fff; --ondark:#DCE8DE; --ondarkmut:#9BB3A2; --amber:#E8A33D;
+  --r:16px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--tint);color:var(--txt);
+  font-family:Calibri,Carlito,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  font-size:16px;line-height:1.45}
+h1,h2,h3,.serif{font-family:Cambria,Georgia,"Times New Roman",serif}
+button{font-family:inherit;font-size:15px;cursor:pointer;border:0;border-radius:10px;padding:10px 16px}
+input,select,textarea{font-family:inherit;font-size:15px;padding:10px 12px;border:1px solid #D3DDD4;
+  border-radius:10px;width:100%;background:#fff;color:var(--txt)}
+label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:0 0 6px;letter-spacing:.3px}
+a{color:var(--forest)}
+
+/* header */
+header{background:var(--dark);color:#fff;padding:14px 20px;position:sticky;top:0;z-index:20}
+.hwrap{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:7px;color:var(--moss);font-size:15px}
+.roles{margin-left:auto;display:flex;gap:6px;background:#0D251E;padding:4px;border-radius:12px}
+.roles button{background:transparent;color:var(--ondarkmut);padding:8px 14px;font-weight:700}
+.roles button.on{background:var(--moss);color:var(--dark)}
+nav{background:var(--dark);padding:0 20px 12px}
+.nwrap{max-width:1100px;margin:0 auto;display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:#0D251E;color:var(--ondarkmut);font-weight:700;padding:9px 14px}
+nav button.on{background:var(--forest);color:#fff}
+
+main{max-width:1100px;margin:0 auto;padding:22px 20px 80px}
+.card{background:#fff;border-radius:var(--r);padding:22px;margin-bottom:18px}
+.card.dark{background:var(--dark);color:#fff}
+.card.forest{background:var(--forest);color:#fff}
+.card.tint{background:var(--tile2)}
+.lbl{font-size:12px;font-weight:700;letter-spacing:2.4px;color:var(--moss);margin-bottom:10px}
+.muted{color:var(--mut)}
+.ondarkmut{color:var(--ondarkmut)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:820px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--forest);color:#fff;font-weight:700}
+.btn.ghost{background:var(--tile2);color:var(--txt)}
+.btn.moss{background:var(--moss);color:var(--dark)}
+.btn.sm{padding:7px 12px;font-size:14px}
+.pill{display:inline-block;background:var(--tile2);border-radius:999px;padding:5px 13px;font-size:13.5px;margin:0 6px 6px 0}
+.pill.moss{background:var(--moss);color:var(--dark);font-weight:700}
+.pill.dark{background:var(--tile);color:var(--ondark)}
+
+/* passport */
+.hero{background:var(--dark);color:#fff;border-radius:var(--r);padding:26px;margin-bottom:18px;position:relative;overflow:hidden}
+.hero .circle{position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;background:var(--forest)}
+.hero .inner{position:relative}
+.ava{width:70px;height:70px;border-radius:50%;background:var(--moss);color:var(--dark);
+  display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:700;font-family:Cambria,Georgia,serif}
+.lvbig{font-size:46px;font-weight:700;font-family:Cambria,Georgia,serif;color:var(--moss);line-height:1}
+.bar{height:10px;background:#0D251E;border-radius:999px;overflow:hidden;margin-top:8px}
+.bar > i{display:block;height:100%;background:var(--moss);border-radius:999px;transition:width .5s}
+.bar.light{background:#DCE4DB}
+.bar.light > i{background:var(--forest)}
+.branch{background:var(--tile2);border-radius:14px;padding:16px}
+.branch h3{margin:0 0 2px;font-size:19px}
+.stat{font-size:36px;font-weight:700;font-family:Cambria,Georgia,serif;color:var(--forest);line-height:1.1}
+.hero .stat{color:var(--moss)}
+.cap{font-size:13px;color:var(--mut)}
+.hero .cap{color:var(--ondarkmut)}
+.badge{background:var(--tile2);border-radius:12px;padding:12px;text-align:center}
+.badge.got{background:var(--moss);color:var(--dark);font-weight:700}
+.badge .em{font-size:24px;display:block}
+.badge.locked{opacity:.45}
+.feed{border-left:2px solid var(--tile2);padding-left:16px;margin-left:6px}
+.feed .it{margin-bottom:14px;position:relative}
+.feed .it:before{content:"";position:absolute;left:-23px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--moss)}
+.match{font-size:24px;font-weight:700;color:var(--forest);font-family:Cambria,Georgia,serif}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #E4EAE5;vertical-align:top}
+th{background:var(--dark);color:#fff;font-size:13px}
+.step{background:var(--tile2);border-radius:14px;padding:16px;margin-bottom:10px}
+.step .n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--moss);color:var(--dark);
+  align-items:center;justify-content:center;font-weight:700;margin-right:10px}
+.warn{background:#FBF0E1;border-radius:12px;padding:14px;font-size:14.5px}
+.ok{background:#E8F0E4;border-radius:12px;padding:14px;font-size:14.5px}
+.hide{display:none}
+.q{border-bottom:1px solid #E4EAE5;padding:15px 0}
+.q:last-child{border-bottom:0}
+.lkrow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px;max-width:430px}
+.lk{background:var(--tile2);border-radius:10px;padding:11px 0;text-align:center;cursor:pointer;
+  font-weight:700;color:var(--mut);user-select:none;font-size:15px}
+.lk:hover{background:#D6E0D5}
+.lk.on{background:var(--forest);color:#fff}
+.lkcap{display:flex;justify-content:space-between;max-width:430px;margin-top:6px}
+.rbar{height:9px;background:#DCE4DB;border-radius:999px;overflow:hidden;margin-top:6px}
+.rbar > i{display:block;height:100%;background:var(--forest);border-radius:999px}
+.rtype{display:grid;grid-template-columns:150px 1fr 46px;gap:10px;align-items:center;margin-bottom:10px}
+.sticky-cta{position:sticky;bottom:0;background:#fff;padding:14px 0;border-top:1px solid #E4EAE5;z-index:5}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:26px;background:var(--dark);color:#fff;
+  padding:13px 22px;border-radius:12px;z-index:99;opacity:0;transition:opacity .3s;pointer-events:none;font-weight:700}
+.toast.on{opacity:1}
+.clubcard{background:#fff;border-radius:14px;padding:18px;border:1px solid #E4EAE5}
+.clubcard .em{font-size:30px}
+footer{max-width:1100px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:13px}
+@media print{header,nav,.noprint{display:none!important} body{background:#fff} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hwrap">
+    <div class="brand">BIRLASHMA</div>
+    <div class="muted ondarkmut" style="font-size:13px">Skill Passport + Club OS · MVP</div>
+    <div class="roles">
+      <button id="rStudent" class="on" onclick="setRole('student')">Ученик</button>
+      <button id="rTeacher" onclick="setRole('teacher')">Куратор</button>
+    </div>
+  </div>
+</header>
+<nav><div class="nwrap" id="nav"></div></nav>
+
+<main id="app"></main>
+
+<footer>
+  <div class="row noprint">
+    <button class="btn ghost sm" onclick="exportJSON()">Экспорт данных (JSON)</button>
+    <button class="btn ghost sm" onclick="document.getElementById('imp').click()">Импорт</button>
+    <input type="file" id="imp" class="hide" accept="application/json" onchange="importJSON(event)">
+    <button class="btn ghost sm" onclick="window.print()">Печать / PDF</button>
+    <button class="btn ghost sm" onclick="demoData()">Загрузить демо-данные</button>
+    <button class="btn ghost sm" onclick="resetAll()">Сбросить</button>
+  </div>
+  <p>MVP Birlashma OS. Данные хранятся только в вашем браузере. Гайд по профессиям носит ориентировочный характер — проверяйте условия поступления на сайтах вузов.</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ─────────────────────────────── МОДЕЛЬ ─────────────────────────────── */
+const BRANCHES = [
+  {id:"r", name:"Исследователь", em:"🔬", desc:"Наблюдать, измерять, проверять гипотезы",
+   levels:["Новичок","Наблюдатель","Экспериментатор","Аналитик","Исследователь","Ведущий исследователь"]},
+  {id:"b", name:"Инженер", em:"🛠", desc:"Собирать, считать, доводить до работающего прототипа",
+   levels:["Новичок","Сборщик","Конструктор","Прототипер","Инженер","Ведущий инженер"]},
+  {id:"v", name:"Коммуникатор", em:"🎤", desc:"Объяснять, спорить по правилам, вести за собой словом",
+   levels:["Новичок","Выступающий","Спорщик","Переговорщик","Коммуникатор","Мастер слова"]},
+  {id:"l", name:"Организатор", em:"🧭", desc:"Собирать людей, держать план, отвечать за результат",
+   levels:["Новичок","Помощник","Координатор","Ведущий","Организатор","Капитан"]}
+];
+const THRESH = [0, 80, 200, 400, 700, 1100];
+
+const XP_RULES = [
+  {id:"attend",  label:"Пришёл на сессию клуба",          xp:10, to:"club"},
+  {id:"led",     label:"Провёл сессию сам, без взрослого", xp:40, to:"l", bonusClub:20, agency:true},
+  {id:"artifact",label:"Сдал артефакт или проект",         xp:30, to:"club"},
+  {id:"help",    label:"Помог другой команде",             xp:15, to:"v"},
+  {id:"pitch",   label:"Защитил идею перед жюри",          xp:35, to:"v"},
+  {id:"grant",   label:"Получил грант на инициативу",      xp:50, to:"l"}
+];
+
+const BADGES = [
+  {id:"first", em:"👋", name:"Первый шаг",   hint:"Первая сессия в клубе",           test:s=>s.log.length>=1},
+  {id:"led1",  em:"🎙", name:"Ведущий",      hint:"Провёл сессию сам",               test:s=>s.agency>=1},
+  {id:"led5",  em:"🏛", name:"Мастер клуба", hint:"Провёл 5 сессий сам",             test:s=>s.agency>=5},
+  {id:"maker", em:"📦", name:"Автор",        hint:"Сдал 3 артефакта",                test:s=>s.counts.artifact>=3},
+  {id:"voice", em:"⚖️", name:"Голос",        hint:"Защитил идею перед жюри",         test:s=>s.counts.pitch>=1},
+  {id:"grant", em:"💎", name:"Грантополучатель", hint:"Инициатива получила грант",   test:s=>s.counts.grant>=1},
+  {id:"full",  em:"🌳", name:"Полный спектр", hint:"Все 4 ветки не ниже 2 уровня",   test:s=>BRANCHES.every(b=>lvl(s.xp[b.id])>=2)},
+  {id:"l4",    em:"🔥", name:"Четвёртый уровень", hint:"Любая ветка до 4 уровня",    test:s=>BRANCHES.some(b=>lvl(s.xp[b.id])>=4)}
+];
+
+/* ── Тест интересов и предрасположенностей.
+   Опорная рамка — модель профессиональных интересов Голланда (RIASEC), адаптированная
+   под школьников и связанная с ветками навыков Birlashma. */
+const RI_TYPES = [
+  {k:"R", name:"Мастер",         em:"🔧", desc:"Руки, техника, природа, работающие вещи", w:{r:1,b:3,v:0,l:1}},
+  {k:"I", name:"Аналитик",       em:"🔍", desc:"Причины, гипотезы, проверка фактов",      w:{r:3,b:1,v:1,l:0}},
+  {k:"A", name:"Творец",         em:"🎨", desc:"Образы, форма, своё видение",             w:{r:0,b:2,v:2,l:1}},
+  {k:"S", name:"Помощник",       em:"🤝", desc:"Люди, объяснение, поддержка",             w:{r:0,b:0,v:3,l:2}},
+  {k:"E", name:"Лидер",          em:"🚀", desc:"Собрать людей, убедить, довести",         w:{r:0,b:1,v:2,l:3}},
+  {k:"C", name:"Систематизатор", em:"📋", desc:"Порядок, данные, точность",               w:{r:2,b:1,v:0,l:2}}
+];
+
+const QUESTIONS = [
+  ["R","Мне нравится разбирать вещи, чтобы понять, как они устроены"],
+  ["I","Я ищу причину, почему что-то произошло именно так, а не иначе"],
+  ["A","Мне нравится придумывать, как что-то будет выглядеть"],
+  ["S","Мне нравится объяснять другим то, что я понял сам"],
+  ["E","Мне нравится собирать людей вокруг своей идеи"],
+  ["C","Мне спокойнее, когда есть чёткий план и правила"],
+  ["R","Я лучше соберу что-то руками, чем прочитаю об этом"],
+  ["I","Я люблю задачи, где нужно долго думать, а не быстро ответить"],
+  ["A","Я часто рисую, пишу, снимаю или монтирую просто для себя"],
+  ["S","Ко мне приходят за советом или за помощью"],
+  ["E","Я умею убедить других согласиться со мной"],
+  ["C","Я хорошо замечаю ошибки и неточности у себя и у других"],
+  ["R","Мне интересно работать с инструментами, техникой или в лаборатории"],
+  ["I","Мне интересно проверять, правда ли то, что все считают правдой"],
+  ["A","Мне важно делать не как у всех, а по-своему"],
+  ["S","Мне важно, чтобы в группе никого не оставили в стороне"],
+  ["E","Мне интересно придумывать, где взять ресурсы на задуманное"],
+  ["C","Я люблю работать со списками, таблицами и цифрами"],
+  ["R","Я готов возиться с чем-то, пока оно наконец не заработает"],
+  ["I","Я могу увлечься чтением про то, что мне не задавали"],
+  ["A","Я замечаю детали оформления, которые другие пропускают"],
+  ["S","Я готов потратить своё время, чтобы кому-то стало легче"],
+  ["E","Я беру ответственность, когда её не хочет брать никто"],
+  ["C","Мне нравится, когда всё разложено по порядку и записано"]
+];
+const LIKERT = ["1","2","3","4","5"];
+
+/* направление поиска по двум ведущим типам (ключ — две буквы по алфавиту) */
+const DIRECTIONS = {
+  AC:"Дизайн-системы, вёрстка и организация информации",
+  AE:"Креативные индустрии, реклама и продвижение",
+  AI:"Научная визуализация, архитектура и проектирование",
+  AR:"Дизайн и производство вещей",
+  AS:"Медиа, коммуникация и образование",
+  CE:"Бизнес, финансы и управление",
+  CI:"Данные и аналитика",
+  CR:"Инженерия, логистика и производство",
+  CS:"Административная работа и поддержка людей",
+  EI:"Продукт и технологическое предпринимательство",
+  ER:"Инженерия и производство с выходом на рынок",
+  ES:"Образование, общественные проекты и продажи",
+  IR:"Наука и технологии",
+  IS:"Медицина и здоровье",
+  RS:"Практическая помощь и полевая работа"
+};
+const DIR_ONE = {R:"Техника, природа и работа руками", I:"Наука и исследования",
+  A:"Творчество и дизайн", S:"Люди, образование и помощь",
+  E:"Лидерство и предпринимательство", C:"Порядок, данные и точность"};
+
+const CLUB_TEMPLATES = {
+  science: {em:"🔬", branch:"r", name:"Science club",
+    sessions:["Что нас удивляет: сбор вопросов недели","Эксперимент дня + протокол наблюдения",
+              "Разбор чужой ошибки: как проверяют гипотезы","Мини-конференция: каждый защищает свой опыт"]},
+  speaking:{em:"🎤", branch:"v", name:"Speaking club",
+    sessions:["Знакомство и правила: говорим все","Импровизация: 60 секунд на тему из шляпы",
+              "Дебаты по формату: две команды, один судья","Открытый микрофон для другого класса"]},
+  art:     {em:"🎨", branch:"b", name:"Арт-клуб",
+    sessions:["Разминка: 10 быстрых скетчей","Материалы и техника: пробуем новое",
+              "Коллективная работа для холла школы","Выставка: развеска и рассказ авторов"]},
+  media:   {em:"📰", branch:"v", name:"Редакция",
+    sessions:["Кто чем занимается: распределяем роли","Как задать вопрос: интервью с учителем",
+              "Вёрстка первого выпуска","Выпуск вышел: собираем обратную связь"]},
+  eng:     {em:"🛠", branch:"b", name:"Инженерный клуб",
+    sessions:["Разбираем и собираем: как это устроено","Чертёж и расчёт: считаем прежде чем резать",
+              "Сборка прототипа","Испытание: что сломалось и почему"]},
+  eco:     {em:"🌱", branch:"r", name:"Эко-клуб",
+    sessions:["Аудит школы: куда уходит вода и мусор","Замеры и данные: собираем факты",
+              "Проект решения и его цена","Презентация проекта администрации школы"]},
+  self:    {em:"🧭", branch:"l", name:"Совет школы",
+    sessions:["Что мы можем менять, а что нет","Выборы и мандат: как договориться честно",
+              "Первое решение и его исполнение","Отчёт перед школой"]}
+};
+
+const ROLES = [
+  {n:"Ведущий",           d:"Держит ход сессии и следит, чтобы высказались все"},
+  {n:"Хранитель времени", d:"Отвечает за тайминг и за то, что сессия закончится вовремя"},
+  {n:"Летописец",         d:"Фиксирует, что было сделано, и заполняет журнал"},
+  {n:"Связной",           d:"Зовёт новых людей и договаривается с другими клубами"},
+  {n:"Хозяин пространства", d:"Отвечает за кабинет, материалы и порядок после встречи"}
+];
+
+const PROFESSIONS = [
+  {n:"Разработчик ПО", w:{r:2,b:3,v:1,l:1}, now:"Собери в инженерном клубе первый работающий прототип и покажи его вживую.",
+   subj:"Математика, информатика, английский", uni:"ТУИТ, Inha University, Вестминстер, TIFT", d:"Очень высокий"},
+  {n:"Дата-аналитик", w:{r:3,b:2,v:1,l:1}, now:"В эко-клубе проведи замеры и построй по ним таблицу и график.",
+   subj:"Математика, информатика", uni:"ТУИТ, НУУз, TIFT", d:"Очень высокий"},
+  {n:"Инженер-энергетик", w:{r:2,b:3,v:1,l:1}, now:"Посчитай в инженерном клубе, сколько энергии тратит ваша школа.",
+   subj:"Физика, математика", uni:"ТГТУ, ТашИИТ", d:"Высокий"},
+  {n:"Биотехнолог, лаборант", w:{r:3,b:2,v:1,l:1}, now:"В Science club веди протокол наблюдений по всем правилам.",
+   subj:"Биология, химия", uni:"НУУз, ТашПМИ, ТГАУ", d:"Растущий"},
+  {n:"Врач", w:{r:3,b:1,v:2,l:1}, now:"Разбери в Science club реальный клинический случай и объясни его классу.",
+   subj:"Биология, химия", uni:"ТашПМИ, СамМИ, АГМИ", d:"Стабильно высокий"},
+  {n:"Эколог, специалист по воде", w:{r:3,b:2,v:2,l:1}, now:"Проведи в эко-клубе аудит школы и защити проект решения.",
+   subj:"География, биология, химия", uni:"НУУз, ТИИИМСХ", d:"Растущий"},
+  {n:"Агроном-технолог", w:{r:3,b:2,v:1,l:1}, now:"Заложи опыт с растениями и веди дневник наблюдений 8 недель.",
+   subj:"Биология, химия", uni:"ТГАУ, Андижанский СХИ", d:"Высокий"},
+  {n:"Архитектор", w:{r:1,b:3,v:2,l:1}, now:"Спроектируй в арт-клубе переустройство школьного холла с чертежом.",
+   subj:"Черчение, математика, ИЗО", uni:"ТАСИ", d:"Средний"},
+  {n:"Дизайнер (графика, UX)", w:{r:1,b:3,v:2,l:1}, now:"Сделай для клуба айдентику: логотип, афишу, оформление.",
+   subj:"ИЗО, информатика", uni:"НИХД им. Камолиддина Бехзода, Вестминстер", d:"Высокий"},
+  {n:"Журналист, редактор", w:{r:2,b:1,v:3,l:2}, now:"Возьми интервью для школьной газеты и выпусти его в срок.",
+   subj:"Родной язык, литература, история", uni:"УзГУМЯ, НУУз", d:"Средний"},
+  {n:"SMM и контент-менеджер", w:{r:1,b:2,v:3,l:2}, now:"Веди канал клуба: план публикаций и отчёт по охватам.",
+   subj:"Языки, информатика", uni:"УзГУМЯ, Вестминстер, TIFT", d:"Высокий"},
+  {n:"Юрист", w:{r:2,b:1,v:3,l:2}, now:"В Совете школы напиши правила клуба так, чтобы их нельзя было толковать двояко.",
+   subj:"История, обществознание, языки", uni:"ТГЮУ", d:"Средний"},
+  {n:"Учитель, методист", w:{r:2,b:1,v:3,l:3}, now:"Проведи сессию клуба сам и получи обратную связь от участников.",
+   subj:"Профильный предмет, психология", uni:"ТГПУ им. Низами, НУУз", d:"Очень высокий"},
+  {n:"Предприниматель, основатель", w:{r:1,b:2,v:3,l:3}, now:"Подай идею на конкурс инициатив и доведи её до результата.",
+   subj:"Математика, языки, обществознание", uni:"TIFT, Вестминстер, ТГЭУ", d:"Зависит от тебя"},
+  {n:"Product-менеджер", w:{r:2,b:2,v:2,l:3}, now:"Собери команду из четырёх человек и доведи проект до срока.",
+   subj:"Математика, информатика, английский", uni:"TIFT, Inha, Вестминстер", d:"Высокий"},
+  {n:"Финансовый аналитик", w:{r:3,b:1,v:1,l:2}, now:"Посчитай бюджет мероприятия клуба и отчитайся по нему.",
+   subj:"Математика, экономика, английский", uni:"TIFT, ТГЭУ, Банковско-финансовая академия", d:"Высокий"},
+  {n:"Организатор событий", w:{r:1,b:1,v:3,l:3}, now:"Проведи школьное мероприятие на 30+ человек от начала до конца.",
+   subj:"Языки, обществознание", uni:"УзГУМЯ, ТГЭУ", d:"Средний"},
+  {n:"Логист", w:{r:2,b:2,v:1,l:3}, now:"Организуй выездную программу клуба: маршрут, время, ответственные.",
+   subj:"Математика, география", uni:"ТашИИТ, ТГЭУ", d:"Высокий"}
+];
+
+const PROF_RI = {
+  "Разработчик ПО":["I","R","C"], "Дата-аналитик":["I","C"], "Инженер-энергетик":["R","I"],
+  "Биотехнолог, лаборант":["I","R"], "Врач":["I","S"], "Эколог, специалист по воде":["I","R","S"],
+  "Агроном-технолог":["R","I"], "Архитектор":["A","R","I"], "Дизайнер (графика, UX)":["A","R"],
+  "Журналист, редактор":["A","S","E"], "SMM и контент-менеджер":["A","E","S"], "Юрист":["E","S","C"],
+  "Учитель, методист":["S","A","E"], "Предприниматель, основатель":["E","S"],
+  "Product-менеджер":["E","I","C"], "Финансовый аналитик":["C","I","E"],
+  "Организатор событий":["E","S","A"], "Логист":["C","E","R"]
+};
+PROFESSIONS.forEach(p => p.ri = PROF_RI[p.n] || []);
+
+const CLUB_RI = {science:["I","R"], speaking:["S","E","A"], art:["A","R"], media:["A","S","E"],
+                 eng:["R","I"], eco:["I","R","S"], self:["E","S","C"]};
+Object.keys(CLUB_TEMPLATES).forEach(k => CLUB_TEMPLATES[k].ri = CLUB_RI[k] || []);
+
+/* ─────────────────────────────── СОСТОЯНИЕ ─────────────────────────────── */
+const KEY = "birlashma_os_v1";
+let S, role = "student", tab = "passport";
+
+function blank(){
+  return {
+    student:{name:"", school:"", grade:""},
+    xp:{r:0,b:0,v:0,l:0},
+    agency:0,
+    counts:{attend:0,led:0,artifact:0,help:0,pitch:0,grant:0},
+    clubs:[], sessions:[], log:[], badges:[], test:null
+  };
+}
+function load(){
+  try{ const raw = localStorage.getItem(KEY); S = raw ? JSON.parse(raw) : blank(); }
+  catch(e){ S = blank(); }
+  if(!S.clubs) S = blank();
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+function lvl(xp){ let L=0; for(let i=1;i<THRESH.length;i++) if(xp>=THRESH[i]) L=i; return L; }
+function nextT(xp){ for(let i=1;i<THRESH.length;i++) if(xp<THRESH[i]) return THRESH[i]; return THRESH[THRESH.length-1]; }
+function prevT(xp){ let p=0; for(let i=1;i<THRESH.length;i++) if(xp>=THRESH[i]) p=THRESH[i]; return p; }
+function totalXP(){ return BRANCHES.reduce((a,b)=>a+S.xp[b.id],0); }
+function overallLevel(){ return Math.max(1, Math.floor(totalXP()/300)+1); }
+function agencyRatio(){
+  const t = S.sessions.length; if(!t) return 0;
+  return Math.round(S.sessions.filter(x=>x.ledBy==="student").length / t * 100);
+}
+function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.classList.add("on");
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2200); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function today(){ return new Date().toISOString().slice(0,10); }
+
+/* начисление XP */
+function award(ruleId, clubId, note){
+  const rule = XP_RULES.find(r=>r.id===ruleId); if(!rule) return;
+  const club = S.clubs.find(c=>c.id===clubId);
+  const cb = club ? club.branch : "l";
+  let gained = [];
+  if(rule.to === "club"){ S.xp[cb] += rule.xp; gained.push([cb, rule.xp]); }
+  else { S.xp[rule.to] += rule.xp; gained.push([rule.to, rule.xp]); }
+  if(rule.bonusClub){ S.xp[cb] += rule.bonusClub; gained.push([cb, rule.bonusClub]); }
+  if(rule.agency) S.agency++;
+  S.counts[ruleId] = (S.counts[ruleId]||0) + 1;
+  S.log.unshift({date:today(), text:rule.label + (note?" — "+note:"") + (club?" · "+club.name:""),
+                 gained:gained.map(g=>({b:g[0],x:g[1]}))});
+  checkBadges();
+  save();
+}
+function checkBadges(){
+  BADGES.forEach(b=>{ if(!S.badges.includes(b.id) && b.test(S)){ S.badges.push(b.id); toast("Новый бейдж: "+b.name); } });
+}
+
+/* ─────────────────────────────── НАВИГАЦИЯ ─────────────────────────────── */
+const TABS = {
+  student:[["passport","Скилл-паспорт"],["clubs","Мои клубы"],["prof","Гайд по профессиям"]],
+  teacher:[["dash","Дашборд"],["constructor","Конструктор клуба"],["journal","Журнал сессий"],["guide","Гайд по клубам"]]
+};
+function setRole(r){
+  role = r; tab = TABS[r][0][0];
+  document.getElementById("rStudent").className = r==="student"?"on":"";
+  document.getElementById("rTeacher").className = r==="teacher"?"on":"";
+  render();
+}
+function setTab(t){ tab = t; if(t !== "prof") profView = "guide"; render(); window.scrollTo(0,0); }
+
+function renderNav(){
+  document.getElementById("nav").innerHTML = TABS[role]
+    .map(t=>`<button class="${tab===t[0]?"on":""}" onclick="setTab('${t[0]}')">${t[1]}</button>`).join("");
+}
+
+/* ─────────────────────────────── ЭКРАН: СКИЛЛ-ПАСПОРТ ─────────────────────────────── */
+function viewPassport(){
+  const st = S.student, initials = (st.name||"?").trim().split(/\s+/).map(w=>w[0]||"").slice(0,2).join("").toUpperCase() || "?";
+  const tot = totalXP(), oL = overallLevel();
+  const inLevel = tot % 300, pct = Math.round(inLevel/300*100);
+
+  let h = `<div class="hero"><div class="circle"></div><div class="inner">
+    <div class="row" style="align-items:flex-start">
+      <div class="ava">${esc(initials)}</div>
+      <div style="flex:1;min-width:200px">
+        <div style="font-size:24px;font-weight:700" class="serif">${esc(st.name||"Твоё имя")}</div>
+        <div class="cap">${esc(st.school||"школа не указана")}${st.grade?" · "+esc(st.grade)+" класс":""}</div>
+      </div>
+      <div style="text-align:right">
+        <div class="lvbig">${oL}</div><div class="cap">общий уровень</div>
+      </div>
+    </div>
+    <div style="margin-top:18px">
+      <div class="row" style="justify-content:space-between"><span class="cap">${tot} XP всего</span>
+      <span class="cap">до следующего уровня ${300-inLevel} XP</span></div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+    </div>
+    <div class="grid g4" style="margin-top:20px">
+      <div><div class="stat">${agencyRatio()}%</div><div class="cap">Agency Ratio</div></div>
+      <div><div class="stat">${S.agency}</div><div class="cap">сессий провёл сам</div></div>
+      <div><div class="stat">${S.sessions.length}</div><div class="cap">сессий всего</div></div>
+      <div><div class="stat">${S.badges.length}/${BADGES.length}</div><div class="cap">бейджей</div></div>
+    </div>
+  </div></div>`;
+
+  if(!st.name){
+    h += `<div class="card tint noprint"><div class="lbl">НАЧНИ ОТСЮДА</div>
+      <div class="grid g3">
+        <div><label>Имя и фамилия</label><input id="pName" placeholder="Например: Азиза Каримова"></div>
+        <div><label>Школа</label><input id="pSchool" placeholder="Школа №2, г. Чиракчи"></div>
+        <div><label>Класс</label><input id="pGrade" placeholder="8"></div>
+      </div>
+      <div class="row" style="margin-top:14px"><button class="btn" onclick="saveProfile()">Создать паспорт</button>
+      <button class="btn ghost" onclick="demoData()">Посмотреть на демо-данных</button></div></div>`;
+  }
+
+  h += `<div class="card"><div class="lbl">ВЕТКИ НАВЫКОВ</div><div class="grid g2">`;
+  BRANCHES.forEach(b=>{
+    const xp = S.xp[b.id], L = lvl(xp), p = prevT(xp), n = nextT(xp);
+    const pct2 = n>p ? Math.round((xp-p)/(n-p)*100) : 100;
+    h += `<div class="branch">
+      <div class="row" style="justify-content:space-between">
+        <div><h3>${b.em} ${b.name}</h3><div class="cap">${b.desc}</div></div>
+        <div style="text-align:right"><div class="stat" style="font-size:28px">${L}</div><div class="cap">уровень</div></div>
+      </div>
+      <div style="margin-top:10px" class="cap">${esc(b.levels[L])} · ${xp} XP${L<5?` · до ${L+1} уровня ${n-xp} XP`:" · максимум"}</div>
+      <div class="bar light"><i style="width:${pct2}%"></i></div>
+    </div>`;
+  });
+  h += `</div></div>`;
+
+  /* профессии — топ-3 */
+  const top = matchProfessions().slice(0,3);
+  h += `<div class="card forest"><div class="lbl">КУДА ЭТО ВЕДЁТ</div>
+    <h2 style="margin:0 0 4px">Профессии, к которым ты ближе всего</h2>
+    <div class="ondarkmut" style="margin-bottom:16px">Считается по твоим веткам навыков. Чем больше делаешь — тем точнее подбор.</div>
+    <div class="grid g3">`;
+  if(tot === 0){
+    h += `<div class="ondarkmut">Начни с первой сессии в клубе — и здесь появятся твои профессии.</div>`;
+  } else {
+    top.forEach(p=>{
+      h += `<div style="background:var(--tile);border-radius:14px;padding:16px">
+        <div class="serif" style="font-size:19px;font-weight:700">${esc(p.n)}</div>
+        <div class="match" style="color:var(--moss)">${p.pct}%</div>
+        <div class="ondarkmut" style="font-size:14px;margin-top:8px">${esc(p.now)}</div>
+      </div>`;
+    });
+  }
+  h += `</div><div class="row noprint" style="margin-top:16px">
+    <button class="btn moss" onclick="setTab('prof')">Открыть гайд по профессиям</button>
+    ${S.test ? `<span class="ondarkmut" style="font-size:14px">Профиль по тесту: ${riSorted().slice(0,3).map(t=>t.name).join(" · ")}</span>`
+             : `<button class="btn ghost" onclick="setTab('prof');startTest()">Пройти тест на интересы</button>`}</div></div>`;
+
+  /* бейджи */
+  h += `<div class="card"><div class="lbl">БЕЙДЖИ</div><div class="grid g4">`;
+  BADGES.forEach(b=>{
+    const got = S.badges.includes(b.id);
+    h += `<div class="badge ${got?"got":"locked"}"><span class="em">${b.em}</span>
+      <div style="font-size:14.5px;font-weight:700">${esc(b.name)}</div>
+      <div style="font-size:12.5px;opacity:.8">${esc(b.hint)}</div></div>`;
+  });
+  h += `</div></div>`;
+
+  /* лента */
+  h += `<div class="card"><div class="lbl">ЧТО ЗАСЧИТАНО</div>`;
+  if(!S.log.length) h += `<div class="muted">Пока пусто. Записи появятся, когда куратор отметит сессию в журнале.</div>`;
+  else{
+    h += `<div class="feed">`;
+    S.log.slice(0,14).forEach(l=>{
+      const g = (l.gained||[]).map(x=>`+${x.x} ${BRANCHES.find(b=>b.id===x.b).name}`).join(" · ");
+      h += `<div class="it"><div style="font-weight:700">${esc(l.text)}</div>
+        <div class="cap">${esc(l.date)}${g?" · "+esc(g):""}</div></div>`;
+    });
+    h += `</div>`;
+  }
+  h += `</div>`;
+
+  /* быстрое действие для ученика */
+  h += `<div class="card tint noprint"><div class="lbl">ОТМЕТИТЬ СВОЁ ДЕЙСТВИЕ</div>
+    <div class="muted" style="margin-bottom:12px">В пилоте ученик отмечает сам, куратор подтверждает в журнале.</div>
+    <div class="grid g2">
+      <div><label>Что произошло</label><select id="qRule">${XP_RULES.map(r=>`<option value="${r.id}">${r.label} (+${r.xp} XP)</option>`).join("")}</select></div>
+      <div><label>В каком клубе</label><select id="qClub">${S.clubs.length?S.clubs.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join(""):`<option value="">— клубов пока нет —</option>`}</select></div>
+    </div>
+    <div class="row" style="margin-top:14px"><button class="btn" onclick="quickAward()">Засчитать</button></div></div>`;
+
+  return h;
+}
+function saveProfile(){
+  S.student = {name:document.getElementById("pName").value.trim(),
+               school:document.getElementById("pSchool").value.trim(),
+               grade:document.getElementById("pGrade").value.trim()};
+  if(!S.student.name){ toast("Впиши имя"); return; }
+  save(); toast("Паспорт создан"); render();
+}
+function quickAward(){
+  const r = document.getElementById("qRule").value, c = document.getElementById("qClub").value;
+  award(r, c); toast("Засчитано"); render();
+}
+
+/* ─────────────────────────────── ТЕСТ ИНТЕРЕСОВ ─────────────────────────────── */
+let profView = "guide";      /* guide | test */
+let profFilter = "all";
+let tmpAns = [];
+
+function riScores(){            /* 0..1 по каждому типу */
+  const out = {}; RI_TYPES.forEach(t => out[t.k] = 0);
+  if(!S.test) return out;
+  const max = {}; RI_TYPES.forEach(t => max[t.k] = 0);
+  QUESTIONS.forEach(q => max[q[0]] += 5);
+  RI_TYPES.forEach(t => out[t.k] = max[t.k] ? (S.test.raw[t.k]||0)/max[t.k] : 0);
+  return out;
+}
+function riSorted(){
+  const rs = riScores();
+  return RI_TYPES.map(t => Object.assign({}, t, {score: rs[t.k]}))
+                 .sort((a,b) => b.score - a.score);
+}
+function direction(){
+  const top = riSorted().slice(0,2).map(t => t.k).sort().join("");
+  return DIRECTIONS[top] || DIR_ONE[riSorted()[0].k] || "—";
+}
+/* профиль интересов, переведённый в ветки навыков */
+function testBranchShares(){
+  const rs = riScores(), v = {r:0,b:0,v:0,l:0};
+  RI_TYPES.forEach(t => BRANCHES.forEach(b => v[b.id] += rs[t.k] * t.w[b.id]));
+  const s = BRANCHES.reduce((a,b) => a + v[b.id], 0) || 1;
+  const out = {}; BRANCHES.forEach(b => out[b.id] = v[b.id]/s);
+  return out;
+}
+function interestVsPractice(){
+  const tot = totalXP(), ti = testBranchShares();
+  return BRANCHES.map(b => ({
+    b: b, interest: ti[b.id], practice: tot ? S.xp[b.id]/tot : 0,
+    gap: ti[b.id] - (tot ? S.xp[b.id]/tot : 0)
+  })).sort((a,b) => b.gap - a.gap);
+}
+function recommendClubs(){
+  if(!S.test) return [];
+  const rs = riScores();
+  return Object.keys(CLUB_TEMPLATES).map(k => {
+    const t = CLUB_TEMPLATES[k];
+    const sc = t.ri.length ? t.ri.reduce((a,x) => a + rs[x], 0)/t.ri.length : 0;
+    return {k:k, t:t, pct:Math.round(sc*100), exists: S.clubs.find(c => c.name === t.name) || null};
+  }).sort((a,b) => b.pct - a.pct).slice(0,3);
+}
+
+function startTest(){ tmpAns = new Array(QUESTIONS.length).fill(0); profView = "test"; render(); window.scrollTo(0,0); }
+function setAns(i, v){
+  tmpAns[i] = v;
+  for(let k = 1; k <= 5; k++){
+    const el = document.getElementById("a" + i + "_" + k);
+    if(el) el.className = "lk" + (v === k ? " on" : "");
+  }
+  const done = tmpAns.filter(x => x).length;
+  const pr = document.getElementById("tProg"); if(pr) pr.textContent = done + " из " + QUESTIONS.length;
+  const bar = document.getElementById("tBar"); if(bar) bar.style.width = Math.round(done/QUESTIONS.length*100) + "%";
+  const b = document.getElementById("tBtn");
+  if(b){ b.disabled = done < QUESTIONS.length;
+         b.textContent = done < QUESTIONS.length ? ("Ответь на все · осталось " + (QUESTIONS.length-done)) : "Показать мой профиль"; }
+}
+function submitTest(){
+  if(tmpAns.filter(x => x).length < QUESTIONS.length){ toast("Остались без ответа"); return; }
+  const raw = {}; RI_TYPES.forEach(t => raw[t.k] = 0);
+  QUESTIONS.forEach((q, i) => raw[q[0]] += tmpAns[i]);
+  S.test = {date: today(), raw: raw, answers: tmpAns.slice()};
+  save(); profView = "guide"; toast("Профиль собран"); render(); window.scrollTo(0,0);
+}
+function retakeTest(){ startTest(); }
+
+function viewTest(){
+  const done = tmpAns.filter(x => x).length;
+  let h = `<div class="card dark"><div class="lbl">ТЕСТ ИНТЕРЕСОВ И ПРЕДРАСПОЛОЖЕННОСТЕЙ</div>
+    <h1 style="margin:0 0 8px;font-size:28px">24 вопроса, примерно 5 минут</h1>
+    <div class="ondarkmut" style="max-width:780px">Здесь нет правильных ответов и нельзя набрать мало баллов.
+    Отвечай про себя настоящего, а не про того, кем тебя хотят видеть. Шкала: 1 — совсем не про меня, 5 — точно про меня.</div>
+    <div style="margin-top:16px"><div class="cap">Отвечено: <b id="tProg">${done} из ${QUESTIONS.length}</b></div>
+    <div class="bar"><i id="tBar" style="width:${Math.round(done/QUESTIONS.length*100)}%"></i></div></div></div>
+    <div class="card">`;
+  QUESTIONS.forEach((q, i) => {
+    h += `<div class="q"><div style="font-size:16.5px">${i+1}. ${esc(q[1])}</div>
+      <div class="lkrow">${LIKERT.map((l, k) => `<div class="lk${tmpAns[i]===k+1?" on":""}" id="a${i}_${k+1}"
+        onclick="setAns(${i},${k+1})">${l}</div>`).join("")}</div>
+      <div class="lkcap"><span class="cap">не про меня</span><span class="cap">точно про меня</span></div></div>`;
+  });
+  h += `<div class="sticky-cta"><button class="btn" id="tBtn" onclick="submitTest()" ${done<QUESTIONS.length?"disabled":""}>
+      ${done < QUESTIONS.length ? "Ответь на все · осталось " + (QUESTIONS.length-done) : "Показать мой профиль"}</button>
+      <button class="btn ghost" onclick="profView='guide';render()">Выйти без сохранения</button></div>
+  </div>`;
+  return h;
+}
+
+/* ─────────────────────────────── ЭКРАН: ПРОФЕССИИ ─────────────────────────────── */
+function matchProfessions(){
+  const tot = totalXP();
+  const share = {}; BRANCHES.forEach(b => share[b.id] = tot ? S.xp[b.id]/tot : 0.25);
+  const rs = S.test ? riScores() : null;
+
+  const bs = PROFESSIONS.map(p => {
+    const sw = BRANCHES.reduce((a,b) => a + p.w[b.id], 0);
+    return BRANCHES.reduce((a,b) => a + share[b.id]*p.w[b.id], 0) / sw;
+  });
+  const rr = PROFESSIONS.map(p => (rs && p.ri.length) ? p.ri.reduce((a,k) => a + rs[k], 0)/p.ri.length : 0);
+
+  const nrm = arr => { const mn = Math.min.apply(null,arr), mx = Math.max.apply(null,arr);
+                       return arr.map(x => mx > mn ? (x-mn)/(mx-mn) : 0.5); };
+  const bN = nrm(bs), rN = nrm(rr);
+  let wB = 0.5, wR = 0.5;
+  if(!rs){ wB = 1; wR = 0; }
+  else if(!tot){ wB = 0; wR = 1; }
+
+  const fin = PROFESSIONS.map((p,i) => wB*bN[i] + wR*rN[i]);
+  const mn = Math.min.apply(null,fin), mx = Math.max.apply(null,fin);
+  return PROFESSIONS.map((p,i) => Object.assign({}, p, {
+    pct: mx > mn ? Math.round(35 + 63*(fin[i]-mn)/(mx-mn)) : 60
+  })).sort((a,b) => b.pct - a.pct);
+}
+
+function viewProf(){
+  if(profView === "test") return viewTest();
+  const list = matchProfessions(), tot = totalXP();
+
+  let h = `<div class="card dark"><div class="lbl">ГАЙД ПО ПРОФЕССИЯМ</div>
+    <h1 style="margin:0 0 8px;font-size:30px">Куда ведут твои навыки</h1>
+    <div class="ondarkmut" style="max-width:800px">Гайд смотрит на две вещи сразу: <b>что тебе интересно</b> — это тест,
+    и <b>что ты реально делаешь</b> — это XP из клубов. Совпало — ты на своём месте. Разошлось — самое полезное место,
+    чтобы посмотреть внимательнее.</div>`;
+  if(S.test){
+    h += `<div class="row" style="margin-top:16px">${riSorted().slice(0,3).map(t =>
+      `<span class="pill dark">${t.em} ${t.name}</span>`).join("")}
+      ${BRANCHES.map(b => `<span class="pill dark">${b.em} ${b.name}: ур. ${lvl(S.xp[b.id])}</span>`).join("")}</div>`;
+  }
+  h += `</div>`;
+
+  /* ── тест не пройден */
+  if(!S.test){
+    h += `<div class="card forest">
+      <div class="lbl">ШАГ 1</div>
+      <h2 style="margin:0 0 8px;font-size:26px">Пройди тест на интересы и предрасположенности</h2>
+      <div class="ondarkmut" style="max-width:760px;margin-bottom:16px">24 утверждения, примерно 5 минут.
+      На выходе — твой профиль из трёх ведущих типов, направление, где искать себя, и три клуба, с которых стоит начать.
+      Тест построен на модели профессиональных интересов Голланда (RIASEC) и связан с ветками навыков Birlashma.</div>
+      <div class="grid g3" style="margin-bottom:18px">
+        ${RI_TYPES.slice(0,3).map(t => `<div style="background:var(--tile);border-radius:14px;padding:14px">
+          <div style="font-size:22px">${t.em}</div><div class="serif" style="font-size:18px;font-weight:700">${t.name}</div>
+          <div class="ondarkmut" style="font-size:14px">${esc(t.desc)}</div></div>`).join("")}
+      </div>
+      <button class="btn moss" onclick="startTest()">Начать тест</button>
+    </div>`;
+  } else {
+    /* ── результат теста */
+    const sorted = riSorted(), code = sorted.slice(0,3);
+    h += `<div class="card forest">
+      <div class="lbl">ТВОЙ ПРОФИЛЬ · ${esc(S.test.date)}</div>
+      <h2 style="margin:0 0 4px;font-size:30px">${code.map(t => t.name).join(" · ")}</h2>
+      <div class="ondarkmut" style="margin-bottom:18px">Код профиля ${code.map(t => t.k).join("")} —
+      три типа, которые сильнее всего проявились в твоих ответах.</div>
+      <div style="background:var(--tile);border-radius:14px;padding:18px;margin-bottom:16px">
+        <div class="lbl">ГДЕ ИСКАТЬ СЕБЯ</div>
+        <div class="serif" style="font-size:24px;font-weight:700">${esc(direction())}</div>
+      </div>
+      <div class="grid g3">${code.map(t => `<div style="background:var(--tile);border-radius:14px;padding:14px">
+        <div style="font-size:22px">${t.em}</div>
+        <div class="serif" style="font-size:18px;font-weight:700">${t.name} · ${Math.round(t.score*100)}%</div>
+        <div class="ondarkmut" style="font-size:14px">${esc(t.desc)}</div></div>`).join("")}</div>
+      <div class="row noprint" style="margin-top:16px"><button class="btn moss" onclick="retakeTest()">Пройти заново</button></div>
+    </div>
+
+    <div class="card"><div class="lbl">ВСЕ ШЕСТЬ ТИПОВ</div>
+      ${sorted.map(t => `<div class="rtype">
+        <div><b>${t.em} ${t.name}</b></div>
+        <div class="rbar"><i style="width:${Math.round(t.score*100)}%"></i></div>
+        <div style="text-align:right"><b>${Math.round(t.score*100)}%</b></div></div>`).join("")}
+      <div class="cap" style="margin-top:8px">Проценты показывают, насколько сильно проявился каждый тип, а не насколько ты хорош.
+      Низкий процент — это просто «мне это менее интересно».</div>
+    </div>`;
+
+    /* ── интерес против практики */
+    const ivp = interestVsPractice();
+    h += `<div class="card"><div class="lbl">ИНТЕРЕС ПРОТИВ ПРАКТИКИ</div>
+      <h3 style="margin:0 0 10px">Что тебе интересно и что ты реально делаешь</h3>
+      <table><tr><th>Ветка</th><th>Интерес по тесту</th><th>Практика по XP</th><th>Разрыв</th></tr>
+      ${ivp.map(x => `<tr><td><b>${x.b.em} ${x.b.name}</b></td>
+        <td>${Math.round(x.interest*100)}%</td>
+        <td>${tot ? Math.round(x.practice*100)+"%" : "нет данных"}</td>
+        <td><b style="color:${x.gap > 0.08 ? "#B8651F" : (x.gap < -0.08 ? "var(--forest)" : "var(--mut)")}">
+        ${x.gap > 0 ? "+" : ""}${Math.round(x.gap*100)} п.п.</b></td></tr>`).join("")}
+      </table>`;
+    if(tot){
+      const g = ivp[0];
+      if(g.gap > 0.08){
+        h += `<div class="warn" style="margin-top:12px"><b>Главный разрыв: ${g.b.name}.</b>
+          Тебе это интересно, но в клубах ты этим почти не занимаешься. Это не проблема, а подсказка:
+          попроси у куратора роль или сессию в этой ветке — интерес без практики быстро гаснет.</div>`;
+      } else {
+        h += `<div class="ok" style="margin-top:12px"><b>Интересы и практика совпадают.</b>
+          Ты занимаешься примерно тем, что тебе действительно интересно. Держи темп и повышай уровень.</div>`;
+      }
+    } else {
+      h += `<div class="warn" style="margin-top:12px">Практики пока нет — сходи на первую сессию клуба,
+        и эта таблица покажет, совпадает ли твой интерес с тем, что ты делаешь.</div>`;
+    }
+    h += `</div>`;
+
+    /* ── рекомендованные клубы */
+    const rec = recommendClubs();
+    h += `<div class="card"><div class="lbl">С КАКИХ КЛУБОВ НАЧАТЬ</div>
+      <h3 style="margin:0 0 12px">Три клуба под твой профиль</h3>
+      <div class="grid g3">`;
+    rec.forEach(r => {
+      const br = BRANCHES.find(b => b.id === r.t.branch);
+      h += `<div class="clubcard">
+        <div class="row" style="justify-content:space-between"><span class="em">${r.t.em}</span>
+          <span class="match">${r.pct}%</span></div>
+        <div class="serif" style="font-size:20px;font-weight:700;margin-top:4px">${esc(r.t.name)}</div>
+        <div class="cap">${br.em} ${br.name}</div>
+        <div style="margin:10px 0">${r.t.ri.map(k => {
+          const t = RI_TYPES.find(x => x.k === k); return `<span class="pill">${t.em} ${t.name}</span>`; }).join("")}</div>
+        <div style="font-size:14.5px">Первая сессия: ${esc(r.t.sessions[0])}</div>
+        <div style="margin-top:12px">${r.exists
+          ? (r.exists.joined ? `<span class="pill moss">ты уже участник</span>`
+             : `<button class="btn sm noprint" onclick="toggleJoin('${r.exists.id}')">Вступить</button>`)
+          : `<span class="pill">в школе пока нет — предложи куратору</span>`}</div>
+      </div>`;
+    });
+    h += `</div></div>`;
+  }
+
+  /* ── профессии */
+  h += `<div class="card"><div class="lbl">ПРОФЕССИИ · ${list.length}</div>`;
+  h += `<div class="cap" style="margin-bottom:12px">Совпадение считается ${S.test && tot ? "поровну по тесту и по твоим XP"
+        : (S.test ? "по тесту — XP появятся после первых сессий" : "только по XP — пройди тест, чтобы учесть интересы")}.</div>`;
+  h += `<div class="row noprint" style="margin-bottom:14px">
+      <span class="muted" style="font-size:14px">Фильтр по ветке:</span>
+      <button class="btn ghost sm" onclick="profFilter='all';render()">Все</button>
+      ${BRANCHES.map(b => `<button class="btn ghost sm" onclick="profFilter='${b.id}';render()">${b.em} ${b.name}</button>`).join("")}
+    </div><div class="grid g2">`;
+  list.filter(p => {
+    if(profFilter === "all") return true;
+    const mx = Math.max.apply(null, BRANCHES.map(b => p.w[b.id]));
+    return p.w[profFilter] === mx;
+  }).forEach(p => {
+    h += `<div class="clubcard">
+      <div class="row" style="justify-content:space-between;align-items:flex-start">
+        <div class="serif" style="font-size:20px;font-weight:700;max-width:70%">${esc(p.n)}</div>
+        <div class="match">${p.pct}%</div>
+      </div>
+      <div style="margin:8px 0">${BRANCHES.map(b => p.w[b.id] >= 3 ? `<span class="pill moss">${b.em} ${b.name}</span>`
+        : (p.w[b.id] === 2 ? `<span class="pill">${b.em} ${b.name}</span>` : "")).join("")}
+        ${p.ri.map(k => { const t = RI_TYPES.find(x => x.k === k);
+          return t ? `<span class="pill">${t.em} ${t.name}</span>` : ""; }).join("")}</div>
+      <div class="ok" style="margin-bottom:8px"><b>Шаг сейчас:</b> ${esc(p.now)}</div>
+      <div class="cap"><b>Предметы:</b> ${esc(p.subj)}</div>
+      <div class="cap"><b>Где учиться:</b> ${esc(p.uni)}</div>
+      <div class="cap"><b>Спрос на рынке:</b> ${esc(p.d)}</div>
+    </div>`;
+  });
+  h += `</div></div>`;
+  return h;
+}
+
+/* ─────────────────────────────── ЭКРАН: МОИ КЛУБЫ ─────────────────────────────── */
+function viewClubs(){
+  let h = `<div class="card"><div class="lbl">КЛУБЫ ШКОЛЫ</div>
+    <h2 style="margin:0 0 6px">Клуб принадлежит тем, кто в него ходит</h2>
+    <div class="muted" style="margin-bottom:16px">Вступи, возьми роль и однажды проведи сессию сам — это плюс 60 XP и бейдж «Ведущий».</div>`;
+  if(!S.clubs.length){
+    h += `<div class="warn">Клубов пока нет. Их создаёт куратор в конструкторе — переключись на роль «Куратор» и собери первый клуб за три минуты.</div>`;
+  } else {
+    h += `<div class="grid g2">`;
+    S.clubs.forEach(c=>{
+      const br = BRANCHES.find(b=>b.id===c.branch);
+      const my = c.joined;
+      const cnt = S.sessions.filter(s=>s.clubId===c.id).length;
+      const led = S.sessions.filter(s=>s.clubId===c.id && s.ledBy==="student").length;
+      h += `<div class="clubcard">
+        <div class="row" style="justify-content:space-between"><span class="em">${c.em}</span>
+          ${my?`<span class="pill moss">ты участник</span>`:``}</div>
+        <div class="serif" style="font-size:21px;font-weight:700;margin-top:6px">${esc(c.name)}</div>
+        <div class="cap">${br.em} ${br.name} · ${esc(c.cadence)}</div>
+        <div style="margin:10px 0;font-size:14.5px">${esc(c.desc||"")}</div>
+        <div class="cap">Сессий: ${cnt} · из них провели ученики: ${led}</div>
+        <div style="margin-top:10px">${(c.roles||[]).map(r=>`<span class="pill">${esc(r)}</span>`).join("")}</div>
+        <div class="row noprint" style="margin-top:12px">
+          <button class="btn sm ${my?"ghost":""}" onclick="toggleJoin('${c.id}')">${my?"Выйти":"Вступить"}</button>
+          <button class="btn ghost sm" onclick="showPlan('${c.id}')">План первых сессий</button>
+        </div>
+        <div id="plan_${c.id}" class="hide" style="margin-top:12px">
+          ${(c.sessions||[]).map((s,i)=>`<div class="step"><span class="n">${i+1}</span>${esc(s)}</div>`).join("")}
+        </div>
+      </div>`;
+    });
+    h += `</div>`;
+  }
+  h += `</div>`;
+  return h;
+}
+function toggleJoin(id){ const c=S.clubs.find(x=>x.id===id); c.joined=!c.joined; save(); render(); }
+function showPlan(id){ const el=document.getElementById("plan_"+id); el.classList.toggle("hide"); }
+
+/* ─────────────────────────────── ЭКРАН: КОНСТРУКТОР КЛУБА ─────────────────────────────── */
+function viewConstructor(){
+  const t = Object.keys(CLUB_TEMPLATES);
+  return `<div class="card dark"><div class="lbl">CLUB OS · КОНСТРУКТОР</div>
+    <h1 style="margin:0 0 8px;font-size:30px">Клуб за три минуты</h1>
+    <div class="ondarkmut" style="max-width:760px">Выбери шаблон, поправь под свою школу — конструктор соберёт карточку клуба,
+    распределит роли между учениками и предложит план первых четырёх сессий. План можно и нужно менять вместе с детьми.</div></div>
+
+  <div class="card">
+    <div class="grid g2">
+      <div><label>Шаблон направления</label>
+        <select id="cTpl" onchange="tplChanged()">${t.map(k=>`<option value="${k}">${CLUB_TEMPLATES[k].em} ${CLUB_TEMPLATES[k].name}</option>`).join("")}</select></div>
+      <div><label>Название клуба</label><input id="cName" value="${CLUB_TEMPLATES.science.name}"></div>
+      <div><label>Ведущая ветка навыков</label>
+        <select id="cBranch">${BRANCHES.map(b=>`<option value="${b.id}">${b.em} ${b.name}</option>`).join("")}</select></div>
+      <div><label>Ритм встреч</label>
+        <select id="cCad"><option>1 раз в неделю</option><option>2 раза в неделю</option><option>1 раз в две недели</option></select></div>
+    </div>
+    <div style="margin-top:14px"><label>Зачем этот клуб — одной фразой для объявления</label>
+      <input id="cDesc" placeholder="Например: проверяем на опыте то, что в учебнике написано словами"></div>
+
+    <div style="margin-top:18px"><label>Роли учеников — отметь те, которые заведёшь сразу</label>
+      <div class="grid g2">${ROLES.map((r,i)=>`<label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--txt)">
+        <input type="checkbox" id="role${i}" ${i<3?"checked":""} style="width:auto;margin-top:4px">
+        <span><b>${r.n}</b><br><span class="cap">${r.d}</span></span></label>`).join("")}</div></div>
+
+    <div class="row" style="margin-top:20px">
+      <button class="btn" onclick="createClub()">Собрать клуб</button>
+      <span class="muted" style="font-size:14px">Клуб появится у учеников на вкладке «Мои клубы»</span>
+    </div>
+  </div>
+
+  <div class="card tint"><div class="lbl">ЧЕК-ЛИСТ ЗАПУСКА · 4 НЕДЕЛИ</div>
+    ${LAUNCH.map((s,i)=>`<div class="step"><span class="n">${i+1}</span><b>${esc(s.t)}</b><div class="cap" style="margin-left:38px">${esc(s.d)}</div></div>`).join("")}
+  </div>`;
+}
+function tplChanged(){
+  const k = document.getElementById("cTpl").value, t = CLUB_TEMPLATES[k];
+  document.getElementById("cName").value = t.name;
+  document.getElementById("cBranch").value = t.branch;
+}
+function createClub(){
+  const k = document.getElementById("cTpl").value, t = CLUB_TEMPLATES[k];
+  const roles = ROLES.filter((r,i)=>document.getElementById("role"+i).checked).map(r=>r.n);
+  const c = {
+    id: "c"+Date.now(),
+    name: document.getElementById("cName").value.trim() || t.name,
+    branch: document.getElementById("cBranch").value,
+    cadence: document.getElementById("cCad").value,
+    desc: document.getElementById("cDesc").value.trim(),
+    em: t.em, roles: roles, sessions: t.sessions.slice(), joined:false
+  };
+  S.clubs.push(c); save(); toast("Клуб «"+c.name+"» создан"); setTab("journal");
+}
+const LAUNCH = [
+  {t:"Неделя 1 — найди пятерых и тему", d:"Не объявление на стенде, а личный разговор с пятью учениками. Клуб начинается с людей, а не с кабинета."},
+  {t:"Неделя 2 — правила и роли", d:"Правила пишут дети, ты только следишь за формулировками. Раздай роли: ведущий, хранитель времени, летописец."},
+  {t:"Неделя 3 — первая сессия ведёшь ты", d:"Покажи структуру: открытие, дело, рефлексия, закрытие. Ученики смотрят, как это устроено."},
+  {t:"Неделя 4 — вторую сессию ведёт ученик", d:"Ты в кабинете, но молчишь. Это самая важная неделя: с неё начинается Agency Ratio."}
+];
+
+/* ─────────────────────────────── ЭКРАН: ЖУРНАЛ ─────────────────────────────── */
+function viewJournal(){
+  let h = `<div class="card"><div class="lbl">ЖУРНАЛ СЕССИЙ</div>
+    <h2 style="margin:0 0 6px">Отметь сессию — XP начислится автоматически</h2>
+    <div class="muted" style="margin-bottom:16px">Поле «кто вёл» — самое важное в системе. Из него считается Agency Ratio,
+    единственная метрика, которую нельзя нарисовать в отчёте.</div>`;
+  if(!S.clubs.length){ h += `<div class="warn">Сначала создай клуб в конструкторе.</div></div>`; return h; }
+  h += `<div class="grid g4">
+      <div><label>Клуб</label><select id="jClub">${S.clubs.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select></div>
+      <div><label>Дата</label><input type="date" id="jDate" value="${today()}"></div>
+      <div><label>Кто вёл</label><select id="jLed"><option value="student">Ученик, сам</option><option value="teacher">Учитель</option></select></div>
+      <div><label>Сколько было</label><input type="number" id="jCnt" value="12" min="1"></div>
+    </div>
+    <div style="margin-top:12px"><label>Тема сессии</label><input id="jTitle" placeholder="Например: эксперимент дня и протокол наблюдения"></div>
+    <div style="margin-top:12px"><label>Кто вёл — имя (если ученик)</label><input id="jWho" placeholder="Имя ученика"></div>
+    <div class="row" style="margin-top:16px"><button class="btn" onclick="addSession()">Записать сессию</button></div>
+  </div>`;
+
+  h += `<div class="card"><div class="lbl">ПРОВЕДЕНО · ${S.sessions.length}</div>`;
+  if(!S.sessions.length) h += `<div class="muted">Пока ни одной сессии.</div>`;
+  else{
+    h += `<table><tr><th>Дата</th><th>Клуб</th><th>Тема</th><th>Вёл</th><th>Было</th></tr>`;
+    S.sessions.slice().reverse().forEach(s=>{
+      const c = S.clubs.find(x=>x.id===s.clubId);
+      h += `<tr><td>${esc(s.date)}</td><td>${esc(c?c.name:"—")}</td><td>${esc(s.title||"—")}</td>
+        <td>${s.ledBy==="student"?`<span class="pill moss">ученик${s.who?": "+esc(s.who):""}</span>`:"учитель"}</td>
+        <td>${s.count||"—"}</td></tr>`;
+    });
+    h += `</table>`;
+  }
+  h += `</div>`;
+  return h;
+}
+function addSession(){
+  const clubId = document.getElementById("jClub").value;
+  const ledBy = document.getElementById("jLed").value;
+  const s = {id:"s"+Date.now(), clubId:clubId, date:document.getElementById("jDate").value||today(),
+             ledBy:ledBy, who:document.getElementById("jWho").value.trim(),
+             title:document.getElementById("jTitle").value.trim(),
+             count:parseInt(document.getElementById("jCnt").value||"0",10)};
+  S.sessions.push(s);
+  award("attend", clubId);
+  if(ledBy==="student") award("led", clubId, s.who);
+  save(); toast("Сессия записана"); render();
+}
+
+/* ─────────────────────────────── ЭКРАН: ДАШБОРД ─────────────────────────────── */
+function viewDash(){
+  const total = S.sessions.length, led = S.sessions.filter(s=>s.ledBy==="student").length;
+  const reach = total ? Math.round(S.sessions.reduce((a,s)=>a+(s.count||0),0)/total) : 0;
+  const ar = agencyRatio();
+  return `<div class="card dark">
+    <div class="lbl">CLUB OS · ДАШБОРД ШКОЛЫ</div>
+    <div class="grid g4" style="margin-top:10px">
+      <div><div class="stat" style="color:var(--moss)">${ar}%</div><div class="cap">Agency Ratio<br>цель по сети — 40%</div></div>
+      <div><div class="stat" style="color:var(--moss)">${total}</div><div class="cap">сессий проведено</div></div>
+      <div><div class="stat" style="color:var(--moss)">${led}</div><div class="cap">из них провели ученики</div></div>
+      <div><div class="stat" style="color:var(--moss)">${reach}</div><div class="cap">средний охват сессии</div></div>
+    </div>
+    <div style="margin-top:18px"><div class="cap">Прогресс к цели 40%</div>
+      <div class="bar"><i style="width:${Math.min(100,Math.round(ar/40*100))}%"></i></div></div>
+  </div>
+
+  <div class="card"><div class="lbl">КЛУБЫ · ${S.clubs.length}</div>
+    ${S.clubs.length? `<table><tr><th>Клуб</th><th>Ветка</th><th>Ритм</th><th>Сессий</th><th>Вели ученики</th><th>Agency</th></tr>
+      ${S.clubs.map(c=>{
+        const t = S.sessions.filter(s=>s.clubId===c.id).length;
+        const l = S.sessions.filter(s=>s.clubId===c.id && s.ledBy==="student").length;
+        const br = BRANCHES.find(b=>b.id===c.branch);
+        return `<tr><td><b>${c.em} ${esc(c.name)}</b></td><td>${br.em} ${br.name}</td><td>${esc(c.cadence)}</td>
+          <td>${t}</td><td>${l}</td><td><b>${t?Math.round(l/t*100):0}%</b></td></tr>`;
+      }).join("")}</table>`
+      : `<div class="warn">Клубов пока нет. Собери первый в конструкторе.</div>`}
+  </div>
+
+  <div class="card tint"><div class="lbl">ЧТО ПОКАЗЫВАТЬ ДИРЕКТОРУ И ДОНОРУ</div>
+    <div class="grid g3">
+      <div><b>Agency Ratio</b><div class="cap">Доля сессий без взрослого ведущего. Ниже 20% — клуб держится на учителе и умрёт с его уходом.</div></div>
+      <div><b>Retention клубов</b><div class="cap">Сколько клубов живы через 6 и 12 месяцев после запуска. Цель — не ниже 70%.</div></div>
+      <div><b>Средний охват</b><div class="cap">Растущий охват при стабильном Agency Ratio означает, что модель масштабируется, а не размывается.</div></div>
+    </div>
+  </div>`;
+}
+
+/* ─────────────────────────────── ЭКРАН: ГАЙД ПО КЛУБАМ ─────────────────────────────── */
+function viewGuide(){
+  return `<div class="card dark"><div class="lbl">ГАЙД ПО КЛУБАМ</div>
+    <h1 style="margin:0 0 8px;font-size:30px">Как запустить клуб, который переживёт вас</h1>
+    <div class="ondarkmut" style="max-width:780px">Главный критерий качества клуба — не количество мероприятий,
+    а то, продолжится ли он, если куратор уедет на месяц. Всё, что ниже, подчинено этой мысли.</div></div>
+
+  <div class="card"><div class="lbl">ЧЕТЫРЕ НЕДЕЛИ ДО ЗАПУСКА</div>
+    ${LAUNCH.map((s,i)=>`<div class="step"><span class="n">${i+1}</span><b>${esc(s.t)}</b>
+      <div class="cap" style="margin-left:38px">${esc(s.d)}</div></div>`).join("")}
+  </div>
+
+  <div class="card"><div class="lbl">СТРУКТУРА ОДНОЙ СЕССИИ · 60 МИНУТ</div>
+    <div class="grid g4">
+      <div class="branch"><h3>Открытие</h3><div class="cap">5 мин. Круг: одно слово о состоянии. Ведущий называет цель сегодня.</div></div>
+      <div class="branch"><h3>Дело</h3><div class="cap">35 мин. Ровно одно занятие, доведённое до результата, который можно показать.</div></div>
+      <div class="branch"><h3>Рефлексия</h3><div class="cap">15 мин. Четыре вопроса Колба — без них опыт не превращается в обучение.</div></div>
+      <div class="branch"><h3>Закрытие</h3><div class="cap">5 мин. Кто ведёт следующую сессию и что готовит. Записывает летописец.</div></div>
+    </div>
+    <div class="ok" style="margin-top:14px"><b>Четыре вопроса рефлексии:</b> Что произошло? Что я почувствовал?
+      Что это значит? Что я сделаю завтра иначе?</div>
+  </div>
+
+  <div class="card"><div class="lbl">РОЛИ УЧЕНИКОВ</div>
+    <table><tr><th>Роль</th><th>За что отвечает</th></tr>
+    ${ROLES.map(r=>`<tr><td><b>${esc(r.n)}</b></td><td>${esc(r.d)}</td></tr>`).join("")}</table>
+    <div class="cap" style="margin-top:10px">Роли меняются каждые 4–6 недель. Смена ролей — это и есть механизм,
+    который выращивает Agency Ratio.</div>
+  </div>
+
+  <div class="card"><div class="lbl">ШЕСТЬ ПРАВИЛ КЛУБА</div>
+    <div class="grid g2">
+      <div class="step">Здесь никого не заставляют. Пришёл — значит, сам захотел.</div>
+      <div class="step">Говорят все. Задача ведущего — не дать одному занять всё время.</div>
+      <div class="step">Ошибка — это данные, а не повод для насмешки.</div>
+      <div class="step">У каждой встречи есть результат, который можно показать другим.</div>
+      <div class="step">Взрослый в клубе — участник, а не начальник.</div>
+      <div class="step">Правила меняются только всем клубом и записываются.</div>
+    </div>
+  </div>
+
+  <div class="card"><div class="lbl">ПЯТЬ ОШИБОК, КОТОРЫЕ УБИВАЮТ КЛУБ</div>
+    <div class="grid g2">
+      <div class="warn"><b>Учитель ведёт всё сам.</b> Клуб выглядит отлично и умирает в тот день, когда учитель уходит.</div>
+      <div class="warn"><b>Нет фиксированного времени.</b> «Соберёмся, когда получится» означает «не соберёмся».</div>
+      <div class="warn"><b>Нет ролей.</b> Без распределённой ответственности работают двое, а остальные смотрят.</div>
+      <div class="warn"><b>Нет видимого результата.</b> Клуб без выставки, выпуска или защиты теряет смысл за месяц.</div>
+      <div class="warn"><b>Баллы как наказание.</b> Списание XP за поведение превращает игру в дисциплинарный инструмент и убивает мотивацию.</div>
+      <div class="ok"><b>Признак здорового клуба:</b> ученик сам предлагает тему следующей встречи до того, как вы спросили.</div>
+    </div>
+  </div>
+
+  <div class="card tint"><div class="lbl">КАК НАЧИСЛЯЕТСЯ XP</div>
+    <table><tr><th>Действие</th><th>XP</th><th>Куда идёт</th></tr>
+    ${XP_RULES.map(r=>`<tr><td>${esc(r.label)}</td><td><b>+${r.xp}</b>${r.bonusClub?` +${r.bonusClub}`:""}</td>
+      <td>${r.to==="club"?"в ветку клуба":BRANCHES.find(b=>b.id===r.to).name}${r.bonusClub?" + ветка клуба":""}</td></tr>`).join("")}
+    </table>
+    <div class="cap" style="margin-top:10px">Отрицательных начислений в системе нет намеренно. XP отражает вклад,
+    а не поведение.</div>
+  </div>`;
+}
+
+/* ─────────────────────────────── РЕНДЕР ─────────────────────────────── */
+function render(){
+  renderNav();
+  const v = {passport:viewPassport, clubs:viewClubs, prof:viewProf,
+             dash:viewDash, constructor:viewConstructor, journal:viewJournal, guide:viewGuide};
+  document.getElementById("app").innerHTML = (v[tab]||viewPassport)();
+}
+
+/* ─────────────────────────────── ДАННЫЕ ─────────────────────────────── */
+function exportJSON(){
+  const blob = new Blob([JSON.stringify(S,null,2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "birlashma_" + (S.student.name||"passport").replace(/\s+/g,"_") + ".json";
+  a.click(); toast("Файл выгружен");
+}
+function importJSON(e){
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => { try{ S = JSON.parse(r.result); save(); toast("Данные загружены"); render(); }
+                     catch(err){ toast("Не удалось прочитать файл"); } };
+  r.readAsText(f);
+}
+function resetAll(){ if(confirm("Удалить все данные из этого браузера?")){ S = blank(); save(); render(); } }
+
+function demoData(){
+  S = blank();
+  S.student = {name:"Азиза Каримова", school:"Школа №2, г. Чиракчи", grade:"8"};
+  const mk = (k, over) => {
+    const t = CLUB_TEMPLATES[k];
+    return Object.assign({id:"c_"+k, name:t.name, branch:t.branch, em:t.em, cadence:"1 раз в неделю",
+      desc:"", roles:["Ведущий","Хранитель времени","Летописец"], sessions:t.sessions.slice(), joined:true}, over||{});
+  };
+  S.clubs = [
+    mk("science",{desc:"Проверяем на опыте то, что в учебнике написано словами"}),
+    mk("speaking",{desc:"Говорим вслух и учимся спорить по правилам"}),
+    mk("art",{desc:"Делаем школу красивее своими руками"}),
+    mk("media",{desc:"Школьная газета: пишем, снимаем, верстаем", joined:false})
+  ];
+  const seed = [
+    ["c_science","2026-01-16","teacher","","Знакомство и правила: как устроен наш клуб",11],
+    ["c_speaking","2026-01-17","teacher","","Знакомство и правила: говорим все",18],
+    ["c_science","2026-01-23","teacher","","Эксперимент дня и протокол наблюдения",14],
+    ["c_art","2026-01-24","teacher","","Разминка: 10 быстрых скетчей",15],
+    ["c_science","2026-01-30","student","Азиза К.","Что нас удивляет: сбор вопросов недели",16],
+    ["c_speaking","2026-01-31","teacher","","Импровизация: 60 секунд на тему",21],
+    ["c_science","2026-02-06","teacher","","Разбор чужой ошибки: как проверяют гипотезы",12],
+    ["c_art","2026-02-07","student","Дилноза Р.","Коллективная работа для холла школы",19],
+    ["c_speaking","2026-02-14","student","Азиза К.","Дебаты: две команды, один судья",26],
+    ["c_science","2026-02-20","teacher","","Химия вокруг нас: что в составе газировки",17],
+    ["c_science","2026-02-27","teacher","","Мини-конференция: каждый защищает свой опыт",23],
+    ["c_art","2026-03-07","student","Дилноза Р.","Выставка: развеска и рассказ авторов",31]
+  ];
+  seed.forEach(x=>{
+    S.sessions.push({id:"s_"+x[1]+x[0], clubId:x[0], date:x[1], ledBy:x[2], who:x[3], title:x[4], count:x[5]});
+    award("attend", x[0]);
+    if(x[2]==="student" && x[3].indexOf("Азиза")===0) award("led", x[0], x[3]);
+  });
+  award("artifact","c_science","протокол наблюдений за 8 недель");
+  award("artifact","c_art","серия работ для холла");
+  award("artifact","c_speaking","сценарий дебатов");
+  award("pitch","c_science","защита проекта на Дне науки");
+  award("help","c_speaking","помогла команде редакции с вопросами для интервью");
+  award("grant","c_art","грант на роспись холла — 2 000 000 сум");
+  /* демо-ответы теста: выраженные Помощник и Творец, средний Аналитик */
+  const demoAns = {R:[3,2,3,2], I:[5,4,4,5], A:[5,5,4,4], S:[5,5,4,5], E:[4,3,4,3], C:[3,2,3,2]};
+  const idx = {R:0,I:0,A:0,S:0,E:0,C:0}, ans = [];
+  QUESTIONS.forEach(q => { ans.push(demoAns[q[0]][idx[q[0]]++]); });
+  const raw = {}; RI_TYPES.forEach(t => raw[t.k] = 0);
+  QUESTIONS.forEach((q,i) => raw[q[0]] += ans[i]);
+  S.test = {date:"2026-02-10", raw:raw, answers:ans};
+  save(); toast("Демо-данные загружены"); setRole("student");
+}
+
+/* старт */
+load(); render();
+
+/* ── авто-высота при встраивании через iframe (см. инструкцию по публикации на WordPress).
+   В обычном режиме ничего не делает. */
+(function(){
+  if(window.parent === window) return;
+  function send(){
+    try{ window.parent.postMessage({birlashmaHeight: document.documentElement.scrollHeight}, "*"); }catch(e){}
+  }
+  window.addEventListener("load", send);
+  try{ new ResizeObserver(send).observe(document.body); }catch(e){ setInterval(send, 1200); }
+})();
+</script>
+</body>
+</html>
